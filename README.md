@@ -1,1 +1,1 @@
-Personal web page: http://rafal.zubala.com
+Personal web page: https://rafal.zubala.com
