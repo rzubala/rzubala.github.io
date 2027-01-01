@@ -39,9 +39,10 @@
     {
       "@context": "https://schema.org",
       "@type": "ProfilePage",
-      "dateModified": "2026-12-28T12:00:00+01:00",
+      "dateModified": "2027-01-01T12:00:00+01:00",
       "mainEntity": {
         "@type": "Person",
+        "@id": "https://rafal.zubala.com/#person",
         "name": "Rafał Zubala",
         "alternateName": "Rafal Zubala",
         "url": "https://rafal.zubala.com/",
@@ -49,13 +50,30 @@
         "jobTitle": "Senior Full-stack & AI Engineer",
         "worksFor": { "@type": "Organization", "name": "B3 Consulting Group" },
         "alumniOf": { "@type": "CollegeOrUniversity", "name": "Warsaw University of Technology" },
-        "knowsAbout": ["Java", "TypeScript", "React", "LangGraph", "PostgreSQL", "AWS", "Google Cloud"],
+        "knowsAbout": ["Java", "Spring Boot", "Node.js", "TypeScript", "Python", "React", "Remix", "Redux", "LangGraph", "LLM applications", "AI agents", "Vector search", "Vertex AI", "Vercel AI SDK", "PostgreSQL", "BigQuery", "SingleStore", "Hibernate", "RabbitMQ", "Microservices", "AWS", "Google Cloud", "Kubernetes", "Docker"],
         "sameAs": [
           "https://www.linkedin.com/in/rafal-zubala-35b1227/",
           "https://github.com/rzubala",
           "https://rafalzubala.wordpress.com/"
         ]
       }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "headline": "A Simple Approach to MIMO Channel Modelling",
+      "author": [
+        { "@type": "Person", "@id": "https://rafal.zubala.com/#person", "name": "Rafał Zubala", "url": "https://rafal.zubala.com/" },
+        { "@type": "Person", "name": "H. Kokoszkiewicz" },
+        { "@type": "Person", "name": "B.W.M. Kuipers" },
+        { "@type": "Person", "name": "L.M. Correia" }
+      ],
+      "datePublished": "2006-09",
+      "isPartOf": { "@type": "CreativeWork", "name": "14th European Signal Processing Conference (EUSIPCO 2006), Florence" },
+      "url": "https://ieeexplore.ieee.org/document/7071456",
+      "sameAs": "https://new.eurasip.org/Proceedings/Eusipco/Eusipco2006/papers/1568981957.pdf"
     }
     </script>
 </head>
@@ -74,6 +92,7 @@
             <li><a href="#technical">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#education">Education</a></li>
+            <li><a href="#publication">Publication</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
@@ -117,9 +136,17 @@
                     <p class="rza-dates">08.2022 – present</p>
                     <p>I work for B3's international clients in finance and insurance.</p>
                     <p>For a client in investment funds I am the lead developer of a data reconciliation platform. It replaced spreadsheets that people used to work on by hand. I talk to the business teams about what they need, then build it, both frontend and API. Some database queries took minutes; after I fixed the joins and query plans they take seconds.</p>
-                    <p>Before that, a colleague and I built an AI assistant that answers business questions in plain language, and took it to production. It is a LangGraph workflow: an agent picks the right tool, vector search matches the names, and a validator sends wrong answers back to be corrected. I also built several analytics screens for fund data.</p>
+                    <p>Before that, I worked on an AI assistant, built from scratch and taken to production. Clients asked business questions in plain language and got answers from their data. I worked on every part of it. It was a multi-step LangGraph workflow with shared state:</p>
+                    <ul>
+                        <li>the first step rewrote the message as a complete question, using the chat history</li>
+                        <li>vector search matched the names in it to the right records, with the vectors kept in SingleStore</li>
+                        <li>an agent called a tool that queried BigQuery, or asked the user for more details</li>
+                        <li>the next step turned the raw data into a readable answer</li>
+                        <li>a validator checked the answer and sent it back if something was wrong</li>
+                    </ul>
+                    <p>Only the agent used a large model. The other steps ran on a smaller one, which was faster and cheaper. Users saw the progress live. It was written in TypeScript on Node.js, inside a Remix web application. I also wrote the assistant's mobile API in Node.js and several analytics screens for fund data.</p>
                     <p>My first project here was a car insurance platform. I took it over and looked after it mostly on my own for two years: new features, Node.js upgrades, TypeScript, security and monitoring.</p>
-                    <p class="rza-tech">Java, Spring Boot, Node.js, TypeScript, React, LangGraph, PostgreSQL, BigQuery, RabbitMQ, AWS, Google Cloud, Kubernetes</p>
+                    <p class="rza-tech">Java, Spring Boot, Node.js, TypeScript, React, Remix, LangGraph, PostgreSQL, BigQuery, SingleStore, RabbitMQ, Vertex AI (Gemini), Vercel AI SDK, AWS, Google Cloud, Kubernetes</p>
                 </article>
 
                 <article>
@@ -164,7 +191,7 @@
                 <article>
                     <h3>GROW, Technical University of Lisbon, Researcher</h3>
                     <p class="rza-dates">02.2005 – 10.2005</p>
-                    <p>I wrote a UMTS radio channel simulator in C++. It became my Master's thesis and a conference paper.</p>
+                    <p>I wrote a UMTS radio channel simulator in C++. It became my Master's thesis and a <a href="#publication">conference paper</a>.</p>
                 </article>
             </div>
         </section>
@@ -175,8 +202,8 @@
                 <dl class="rza-skills">
                     <div><dt>AI / LLM</dt><dd>LangGraph, tool calling, answer validation, vector search, Vertex AI (Gemini), Vercel AI SDK</dd></div>
                     <div><dt>Backend</dt><dd>Java, Spring Boot, Node.js, TypeScript, Python, microservices, RabbitMQ</dd></div>
-                    <div><dt>Frontend</dt><dd>React, TypeScript, Redux, GWT</dd></div>
-                    <div><dt>Data</dt><dd>PostgreSQL, BigQuery, MS SQL, Hibernate</dd></div>
+                    <div><dt>Frontend</dt><dd>React, Remix, TypeScript, Redux, GWT</dd></div>
+                    <div><dt>Data</dt><dd>PostgreSQL, BigQuery, SingleStore, MS SQL, Hibernate</dd></div>
                     <div><dt>Cloud</dt><dd>AWS, Google Cloud, Kubernetes, Docker</dd></div>
                     <div><dt>Domains</dt><dd>Investment funds, reconciliation, insurance, ERP and finance, commodity inspection</dd></div>
                     <div><dt>Languages</dt><dd>Polish (native), English, Spanish, German (basic)</dd></div>
@@ -222,15 +249,18 @@
 
         <section id="education" class="rza-block">
             <div class="rza-content">
-                <h2>education</h2>
+                <h2>education &amp; publication</h2>
                 <article>
                     <h3>MSc in Engineering, Telecommunications</h3>
                     <p class="rza-dates">2000 – 2005</p>
                     <p>Warsaw University of Technology, Faculty of Electronics and Information Technology. Specialised in radiocommunications. Master's thesis on multi-user radio channel modelling, written at the Technical University of Lisbon.</p>
                 </article>
-                <article>
-                    <h3>Publication</h3>
-                    <p>R. Zubala, H. Kokoszkiewicz, B.W.M. Kuipers, L.M. Correia, <a href="https://ieeexplore.ieee.org/document/7071456">A Simple Approach to MIMO Channel Modelling</a>, EUSIPCO 2006, Florence.</p>
+                <article id="publication">
+                    <h3>A Simple Approach to MIMO Channel Modelling</h3>
+                    <p class="rza-dates">EUSIPCO 2006, Florence, September 2006</p>
+                    <p>R. Zubala, H. Kokoszkiewicz, B.W.M. Kuipers, L.M. Correia</p>
+                    <p>A conference paper from my time at GROW in Lisbon, with me as first author. It describes a radio channel model for systems with several antennas on both sides, made for studying many users at once.</p>
+                    <p><a href="https://new.eurasip.org/Proceedings/Eusipco/Eusipco2006/papers/1568981957.pdf">read the paper (PDF)</a> · <a href="https://ieeexplore.ieee.org/document/7071456">IEEE Xplore</a></p>
                 </article>
             </div>
         </section>
